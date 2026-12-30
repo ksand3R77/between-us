@@ -201,8 +201,47 @@
       </div>
     </div>
 
-    <section id="chats" class="section-stub" aria-label="Наша переписка">
-      <h2 class="section-stub__title">наша переписка</h2>
+    <section id="chats" class="chats" aria-label="Наша переписка">
+      <h2 class="chats__title">наша переписка</h2>
+
+      <!-- Единственный декор раздела: маленькая вырезка-наклейка -->
+      <svg class="chats__deco" aria-hidden="true" width="34" height="34" viewBox="0 0 34 34">
+        <path d="M17 2 L21 12 L32 13 L24 20 L26 31 L17 25 L8 31 L10 20 L2 13 L13 12 Z"
+              fill="#E8B4B8" stroke="#96877D" stroke-width="1" opacity="0.8"/>
+      </svg>
+
+      <div class="chats__board">
+        <figure class="chats__card chats__card--a">
+          <span class="tape tape--tl" aria-hidden="true"></span>
+          <span class="tape tape--corner" aria-hidden="true"></span>
+          <div class="chats__shot">
+            <img src="assets/chats/chat-01.png" alt="Скриншот переписки 1" loading="lazy"
+                 onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+            <span class="chats__placeholder" hidden>[скриншот переписки появится здесь]</span>
+          </div>
+        </figure>
+        <p class="chats__note chats__note--free handnote">[комментарий от руки]</p>
+
+        <figure class="chats__card chats__card--b">
+          <span class="tape tape--br" aria-hidden="true"></span>
+          <div class="chats__shot">
+            <img src="assets/chats/chat-02.png" alt="Скриншот переписки 2" loading="lazy"
+                 onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+            <span class="chats__placeholder" hidden>[скриншот переписки появится здесь]</span>
+          </div>
+        </figure>
+
+        <figure class="chats__card chats__card--c">
+          <span class="tape tape--tl" aria-hidden="true"></span>
+          <span class="tape tape--corner" aria-hidden="true"></span>
+          <div class="chats__shot">
+            <img src="assets/chats/chat-03.png" alt="Скриншот переписки 3" loading="lazy"
+                 onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+            <span class="chats__placeholder" hidden>[скриншот переписки появится здесь]</span>
+          </div>
+          <p class="chats__note handnote">[комментарий от руки]</p>
+        </figure>
+      </div>
     </section>
 
     <section id="world" class="section-stub" aria-label="Наш маленький мир">

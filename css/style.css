@@ -551,6 +551,9 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0;
+  line-height: 1;
+  text-align: center;
   font-size: 1.25rem;
   color: var(--paper);
   background: var(--burgundy);
@@ -619,8 +622,154 @@ main {
   color: var(--burgundy);
 }
 
+/* ---------- 10.5 Раздел 5. Наша переписка ---------- */
+.chats {
+  position: relative;
+  padding: 4rem 1.25rem 5rem;
+  border-top: 1px solid var(--border);
+  overflow-x: clip;
+}
+
+.chats__title {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  color: var(--burgundy);
+  margin-bottom: 2.5rem;
+}
+
+.chats__deco {
+  position: absolute;
+  top: 5.5rem;
+  right: 8%;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+.chats__board {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2.5rem 3rem;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* Бумажная карточка-подложка под скриншот */
+.chats__card {
+  position: relative;
+  margin: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 0 4px 2px 0;
+  padding: 12px;
+  box-shadow: 0 4px 10px rgba(87, 75, 67, 0.15);
+}
+
+.chats__card--a {
+  width: min(56%, 380px);
+  transform: rotate(-1.5deg);
+  margin-right: auto;
+}
+
+.chats__card--b {
+  width: min(40%, 260px);
+  transform: rotate(2deg);
+  margin-top: 1.75rem;
+}
+
+.chats__card--c {
+  width: min(62%, 420px);
+  transform: rotate(-1deg);
+  margin-left: 18%;
+  margin-top: 0.5rem;
+}
+
+.chats__shot {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chats__shot img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.chats__placeholder {
+  font-family: "Manrope", system-ui, sans-serif;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+  padding: 1rem;
+}
+
+/* Рукописная пометка на полях */
+.chats__note {
+  position: absolute;
+  right: -8px;
+  bottom: -1.6rem;
+  max-width: 150px;
+  font-size: 1.05rem;
+  color: var(--muted);
+  transform: rotate(-3deg);
+  margin: 0;
+}
+
+.chats__note--free {
+  position: absolute;
+  right: 0;
+  top: 0.25rem;
+  transform: rotate(4deg);
+}
+
 /* ---------- 11. Адаптивность (mobile-first, <=640px) ---------- */
 @media (max-width: 640px) {
+  /* Раздел 5: 1 колонка на всю ширину, минимальные повороты */
+  .chats {
+    padding: 3rem 1rem 4rem;
+  }
+
+  .chats__deco {
+    top: 4rem;
+    right: 5%;
+    width: 26px;
+    height: 26px;
+  }
+
+  .chats__board {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+  }
+
+  .chats__card--a,
+  .chats__card--b,
+  .chats__card--c {
+    width: auto;
+    margin: 0;
+    transform: rotate(-1deg);
+  }
+
+  .chats__card--b {
+    transform: rotate(1deg);
+  }
+
+  .chats__note,
+  .chats__note--free {
+    position: static;
+    max-width: none;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    transform: none;
+  }
   .opening__caption {
     font-size: 1.5rem;
   }
@@ -768,6 +917,10 @@ main {
 
   .moments__item:hover {
     transform: rotate(var(--tilt, 0deg));
+  }
+
+  .chats__card {
+    transition: none;
   }
 
   .lightbox__close {
