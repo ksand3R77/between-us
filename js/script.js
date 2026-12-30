@@ -14,6 +14,9 @@
 
   var reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  // Заполняется ниже: запуск музыки по клику «открыть подарок»
+  var startGiftMusic = null;
+
   function prefersReducedMotion() {
     return reduceMotionQuery.matches;
   }
@@ -34,6 +37,9 @@
 
   function openGift() {
     if (overlay.classList.contains("is-hidden")) return;
+
+    // Музыка стартует по клику на «открыть подарок» (громкость задаётся ниже)
+    if (startGiftMusic) startGiftMusic();
 
     if (prefersReducedMotion()) {
       // Без анимации — сразу скрываем оверлей
@@ -229,6 +235,21 @@
 
   if (bgAudio && musicToggle) {
     var musicMissing = false;
+
+    // Постоянная громкость 50% (осознанное решение)
+    bgAudio.volume = 0.5;
+
+    // Запуск музыки при открытии подарка; ошибки глотаем,
+    // состояние кнопки обновят события play/error ниже
+    startGiftMusic = function () {
+      if (musicMissing) return;
+      var playPromise = bgAudio.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function () {
+          markMusicMissing();
+        });
+      }
+    };
 
     function setMusicState(playing) {
       musicToggle.setAttribute("aria-pressed", playing ? "true" : "false");
