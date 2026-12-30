@@ -69,4 +69,30 @@
       });
     });
   });
+
+  // Плавное появление карточек раздела 3 при скролле
+  var historyCards = document.querySelectorAll("#history .history__card");
+
+  if (historyCards.length) {
+    if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+      historyCards.forEach(function (card) {
+        card.classList.add("is-visible");
+      });
+    } else {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      historyCards.forEach(function (card) {
+        observer.observe(card);
+      });
+    }
+  }
 })();

@@ -316,7 +316,119 @@ main {
   text-align: center;
 }
 
-/* ---------- 10. Заглушки разделов 3–7 ---------- */
+/* ---------- 10. Раздел 3. Наша история ---------- */
+.history {
+  padding: 4rem 1.25rem 5rem;
+  border-top: 1px solid var(--border);
+}
+
+.history__title {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  color: var(--burgundy);
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+/* Лента/шнур: вертикальная линия по центру (десктоп) */
+.history__timeline {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.history__cord {
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  left: 50%;
+  width: 2px;
+  background: var(--border);
+  transform: translateX(-50%);
+}
+
+/* Карточки: чередование сторон, разные оттенки и размеры, ручные повороты */
+.history__card {
+  position: relative;
+  width: min(300px, 80%);
+  padding: 1.25rem 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  box-shadow: 0 4px 10px rgba(87, 75, 67, 0.15);
+  background: var(--paper);
+}
+
+.history__card--first {
+  align-self: flex-start;
+  margin-left: 6%;
+  transform: rotate(-2.5deg);
+  --tilt: -2.5deg;
+}
+
+.history__card--second {
+  align-self: flex-end;
+  margin-right: 4%;
+  width: min(340px, 84%);
+  background: var(--bg-secondary);
+  transform: rotate(1.5deg);
+  --tilt: 1.5deg;
+}
+
+.history__date {
+  font-size: 1.6rem;
+  color: var(--burgundy);
+  margin-bottom: 0.15rem;
+}
+
+.history__label {
+  font-family: "Caveat", cursive;
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.history__stub {
+  padding: 1rem 0.75rem;
+  border: 1px dashed var(--border);
+  border-radius: 2px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* Наклейка-стрелочка между карточками */
+.history__sticker {
+  position: relative;
+  z-index: 1;
+  transform: rotate(4deg);
+  background: var(--bg);
+  border-radius: 50%;
+  padding: 4px;
+}
+
+/* Кофейная клякса — один «живой» элемент на раздел */
+.history__stain {
+  align-self: flex-start;
+  margin-left: 18%;
+  margin-top: 0.5rem;
+  opacity: 0.9;
+}
+
+/* Плавное появление карточек (класс ставит JS) */
+.history__card {
+  opacity: 0;
+  transform: rotate(var(--tilt, 0deg)) translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.history__card.is-visible {
+  opacity: 1;
+  transform: rotate(var(--tilt, 0deg));
+}
+
+/* ---------- 10b. Заглушки разделов 4–7 ---------- */
 .section-stub {
   min-height: 60vh;
   display: flex;
@@ -350,6 +462,57 @@ main {
     width: 58px;
     height: 20px;
   }
+
+  /* Раздел 3: вертикальная колонка, шнур слева, даты над карточками */
+  .history {
+    padding: 3rem 1rem 4rem;
+  }
+
+  .history__timeline {
+    align-items: stretch;
+    padding-left: 26px;
+  }
+
+  .history__cord {
+    left: 8px;
+    transform: none;
+  }
+
+  .history__card,
+  .history__card--first,
+  .history__card--second {
+    align-self: stretch;
+    width: auto;
+    margin: 0;
+    --tilt: 1deg;
+    transform: rotate(1deg);
+  }
+
+  .history__card--second {
+    --tilt: -1deg;
+    transform: rotate(-1deg);
+  }
+
+  .history__card.is-visible {
+    transform: rotate(var(--tilt, 0deg));
+  }
+
+  .history__date {
+    position: static;
+    margin-bottom: 0.25rem;
+  }
+
+  .history__stub {
+    font-size: 1rem;
+  }
+
+  .history__sticker {
+    align-self: center;
+  }
+
+  .history__stain {
+    margin-left: 8%;
+  }
 }
 
 /* ---------- 12. prefers-reduced-motion ---------- */
@@ -369,6 +532,12 @@ main {
   }
 
   .bookmark {
+    transition: none;
+  }
+
+  .history__card {
+    opacity: 1;
+    transform: rotate(var(--tilt, 0deg));
     transition: none;
   }
 }
