@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>между нами</title>
+  <meta name="description" content="между нами — личный цифровой альбом воспоминаний">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500&family=Caveat:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Раздел 1. Экран открытия (оверлей) -->
+  <div id="opening" class="opening" role="dialog" aria-label="Экран открытия">
+    <div class="opening__envelope" aria-hidden="true">
+      <div class="opening__envelope-body"></div>
+      <div class="opening__envelope-flap"></div>
+      <div class="opening__seal"></div>
+      <div class="tape tape--corner" aria-hidden="true"></div>
+    </div>
+    <p class="opening__caption">для тебя</p>
+    <button id="openBtn" class="bookmark" type="button">открыть подарок</button>
+  </div>
+
+  <main id="top">
+
+    <!-- Раздел 2. Главная обложка -->
+    <section id="cover" class="cover" aria-label="Обложка">
+      <h1 class="cover__title">между нами</h1>
+
+      <figure class="polaroid cover__photo">
+        <div class="polaroid__photo polaroid__photo--placeholder"
+             role="img"
+             aria-label="Главное фото — появится позже">
+          <span class="polaroid__placeholder-text">[главное фото]</span>
+        </div>
+        <figcaption class="polaroid__caption">[подпись к главному фото]</figcaption>
+        <span class="tape tape--tl" aria-hidden="true"></span>
+        <span class="tape tape--br" aria-hidden="true"></span>
+      </figure>
+
+      <p class="cover__intro">[небольшая вступительная фраза]</p>
+      <p class="handnote cover__signature">[рукописная подпись]</p>
+
+      <a href="#history" class="bookmark bookmark--anchor" data-scroll>листать дальше</a>
+    </section>
+
+    <!-- Разделы 3–7. Структурные заглушки (дизайн — этап 3) -->
+    <section id="history" class="section-stub" aria-label="Наша история">
+      <h2 class="section-stub__title">наша история</h2>
+    </section>
+
+    <section id="moments" class="section-stub" aria-label="Наши моменты">
+      <h2 class="section-stub__title">наши моменты</h2>
+    </section>
+
+    <section id="chats" class="section-stub" aria-label="Наша переписка">
+      <h2 class="section-stub__title">наша переписка</h2>
+    </section>
+
+    <section id="world" class="section-stub" aria-label="Наш маленький мир">
+      <h2 class="section-stub__title">наш маленький мир</h2>
+    </section>
+
+    <section id="note" class="section-stub" aria-label="Последняя записка">
+      <h2 class="section-stub__title">последняя записка</h2>
+    </section>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
