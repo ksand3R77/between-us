@@ -307,11 +307,39 @@
       </div>
     </section>
 
-    <section id="note" class="section-stub" aria-label="Последняя записка">
-      <h2 class="section-stub__title">последняя записка</h2>
+    <!-- Раздел 7. Последняя записка -->
+    <section id="note" class="note" aria-label="Последняя записка">
+      <h2 class="note__title">последняя записка</h2>
+
+      <div class="note__wrap">
+        <!-- Раскрытый лист -->
+        <div id="noteSheet" class="note__sheet">
+          <p class="note__text">С наступившим Новым 2027 годом. [текст поздравления появится здесь]</p>
+          <p class="note__signature">[финальная подпись]</p>
+        </div>
+
+        <!-- Свёрнутое состояние: сложенный лист с сургучной печатью -->
+        <button id="noteToggle" class="note__fold" type="button"
+                aria-expanded="false" aria-controls="noteSheet">
+          <span class="note__fold-paper" aria-hidden="true">
+            <span class="note__seal"></span>
+          </span>
+          <span class="note__hint" aria-hidden="true">открой</span>
+        </button>
+      </div>
     </section>
 
   </main>
+
+  <!-- Музыка: плавающая кнопка (выключена по умолчанию) -->
+  <div class="music-widget">
+    <audio id="bgAudio" src="assets/music/song.mp3" preload="none" loop></audio>
+    <button id="musicToggle" class="music-toggle" type="button"
+            aria-pressed="false" aria-label="включить музыку">
+      <span class="music-toggle__icon" aria-hidden="true">&#9835;</span>
+      <span class="music-toggle__label">музыка</span>
+    </button>
+  </div>
 
   <script src="js/script.js"></script>
 </body>

@@ -192,4 +192,110 @@
       });
     }
   }
+
+  // ---------- Раздел 7. Последняя записка (#note) ----------
+  var noteSection = document.getElementById("note");
+  var noteToggle = document.getElementById("noteToggle");
+  var noteSheet = document.getElementById("noteSheet");
+  var NOTE_STORAGE_KEY = "noteOpened";
+
+  function setNoteOpen(open, persist) {
+    if (!noteSection || !noteToggle) return;
+
+    noteSection.classList.toggle("is-open", open);
+    noteToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (noteSheet) {
+      noteSheet.setAttribute("aria-hidden", open ? "false" : "true");
+    }
+    if (persist) {
+      try {
+        if (open) {
+          window.sessionStorage.setItem(NOTE_STORAGE_KEY, "true");
+        } else {
+          window.sessionStorage.removeItem(NOTE_STORAGE_KEY);
+        }
+      } catch (e) {
+        // sessionStorage недоступен — не страшно
+      }
+    }
+  }
+
+  if (noteSection && noteToggle && noteSheet) {
+    noteSheet.setAttribute("aria-hidden", "true");
+
+    // Сохранённое состояние: записка остаётся открытой при перезагрузке
+    var noteWasOpened = false;
+    try {
+      noteWasOpened = window.sessionStorage.getItem(NOTE_STORAGE_KEY) === "true";
+    } catch (e) {
+      noteWasOpened = false;
+    }
+
+    if (noteWasOpened) {
+      // Без анимации разворота — сразу финальное состояние
+      setNoteOpen(true, false);
+    }
+
+    noteToggle.addEventListener("click", function () {
+      var isOpen = noteSection.classList.contains("is-open");
+      setNoteOpen(!isOpen, true);
+    });
+  }
+
+  // ---------- Музыка: плавающая кнопка ----------
+  var bgAudio = document.getElementById("bgAudio");
+  var musicToggle = document.getElementById("musicToggle");
+
+  if (bgAudio && musicToggle) {
+    var musicMissing = false;
+
+    function setMusicState(playing) {
+      musicToggle.setAttribute("aria-pressed", playing ? "true" : "false");
+      musicToggle.setAttribute(
+        "aria-label",
+        playing ? "поставить музыку на паузу" : "включить музыку"
+      );
+      var label = musicToggle.querySelector(".music-toggle__label");
+      if (label) {
+        label.textContent = playing ? "пауза" : "музыка";
+      }
+    }
+
+    function markMusicMissing() {
+      musicMissing = true;
+      musicToggle.disabled = true;
+      musicToggle.setAttribute("aria-label", "музыка недоступна");
+      musicToggle.setAttribute("aria-pressed", "false");
+      var label = musicToggle.querySelector(".music-toggle__label");
+      if (label) label.textContent = "нет трека";
+    }
+
+    // Файла нет или ошибка загрузки — сайт продолжает работать нормально
+    bgAudio.addEventListener("error", markMusicMissing);
+
+    bgAudio.addEventListener("play", function () {
+      setMusicState(true);
+    });
+
+    bgAudio.addEventListener("pause", function () {
+      setMusicState(false);
+    });
+
+    musicToggle.addEventListener("click", function () {
+      if (musicMissing) return;
+
+      if (!bgAudio.paused) {
+        bgAudio.pause();
+        return;
+      }
+
+      // Продолжить или начать; ошибки глотаем, чтобы сайт не падал
+      var playPromise = bgAudio.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function () {
+          markMusicMissing();
+        });
+      }
+    });
+  }
 })();
