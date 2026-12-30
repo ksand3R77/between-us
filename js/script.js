@@ -201,9 +201,8 @@
   var noteSection = document.getElementById("note");
   var noteToggle = document.getElementById("noteToggle");
   var noteSheet = document.getElementById("noteSheet");
-  var NOTE_STORAGE_KEY = "noteOpened";
 
-  function setNoteOpen(open, persist) {
+  function setNoteOpen(open) {
     if (!noteSection || !noteToggle) return;
 
     noteSection.classList.toggle("is-open", open);
@@ -211,38 +210,16 @@
     if (noteSheet) {
       noteSheet.setAttribute("aria-hidden", open ? "false" : "true");
     }
-    if (persist) {
-      try {
-        if (open) {
-          window.sessionStorage.setItem(NOTE_STORAGE_KEY, "true");
-        } else {
-          window.sessionStorage.removeItem(NOTE_STORAGE_KEY);
-        }
-      } catch (e) {
-        // sessionStorage недоступен — не страшно
-      }
-    }
   }
 
   if (noteSection && noteToggle && noteSheet) {
-    noteSheet.setAttribute("aria-hidden", "true");
-
-    // Сохранённое состояние: записка остаётся открытой при перезагрузке
-    var noteWasOpened = false;
-    try {
-      noteWasOpened = window.sessionStorage.getItem(NOTE_STORAGE_KEY) === "true";
-    } catch (e) {
-      noteWasOpened = false;
-    }
-
-    if (noteWasOpened) {
-      // Без анимации разворота — сразу финальное состояние
-      setNoteOpen(true, false);
-    }
+    // sessionStorage больше не используется: при каждой загрузке
+    // записка всегда свёрнута (начальное состояние задаёт HTML/CSS)
+    setNoteOpen(false);
 
     noteToggle.addEventListener("click", function () {
       var isOpen = noteSection.classList.contains("is-open");
-      setNoteOpen(!isOpen, true);
+      setNoteOpen(!isOpen);
     });
   }
 
