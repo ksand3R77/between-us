@@ -730,6 +730,192 @@ main {
   transform: rotate(4deg);
 }
 
+/* ---------- 10.6 Раздел 6. Наш маленький мир ---------- */
+.world {
+  position: relative;
+  padding: 4rem 1.25rem 5rem;
+  border-top: 1px solid var(--border);
+  overflow-x: clip;
+}
+
+.world__title {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  color: var(--burgundy);
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.world__pile {
+  position: relative;
+  max-width: 900px;
+  min-height: 640px;
+  margin: 0 auto;
+}
+
+.world__note {
+  position: absolute;
+  margin: 0;
+  padding: 0.9rem 1.2rem;
+  font-family: "Caveat", cursive;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--text);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  box-shadow: 0 4px 10px rgba(87, 75, 67, 0.15);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.world__note:hover {
+  transform: rotate(var(--tilt, 0deg)) translateY(-3px);
+  box-shadow: 0 8px 16px rgba(87, 75, 67, 0.18);
+}
+
+.world__note--1 {
+  left: 4%;
+  top: 6%;
+  --tilt: -2deg;
+}
+
+.world__note--2 {
+  left: 36%;
+  top: 0;
+  --tilt: 1.5deg;
+  background: var(--bg-secondary);
+  border-color: transparent;
+  border-radius: 0;
+  clip-path: polygon(
+    0% 6%, 4% 0%, 12% 4%, 22% 1%, 33% 5%, 45% 0%, 57% 4%, 68% 1%,
+    79% 5%, 90% 2%, 97% 6%, 100% 14%, 98% 30%, 100% 48%, 97% 62%,
+    100% 78%, 98% 92%, 92% 100%, 80% 96%, 68% 100%, 55% 96%,
+    43% 100%, 31% 97%, 19% 100%, 9% 96%, 3% 99%, 0% 88%, 2% 70%,
+    0% 52%, 2% 34%, 0% 18%
+  );
+}
+
+.world__note--3 {
+  left: 64%;
+  top: 10%;
+  --tilt: 3deg;
+  background: color-mix(in srgb, var(--pink) 35%, var(--paper));
+  border-radius: 8px;
+  border-color: color-mix(in srgb, var(--pink) 60%, var(--border));
+}
+
+.world__note--4 {
+  left: 16%;
+  top: 44%;
+  --tilt: -1deg;
+  padding: 0.7rem 1rem;
+}
+
+.world__strike {
+  text-decoration: line-through;
+  text-decoration-color: var(--muted);
+}
+
+.world__corrected {
+  position: absolute;
+  top: -1.15em;
+  right: -0.6em;
+  font-size: 1.15rem;
+  color: var(--burgundy);
+  transform: rotate(3deg);
+}
+
+.world__note--5 {
+  left: 46%;
+  top: 58%;
+  --tilt: 2deg;
+}
+
+.world__clip {
+  position: absolute;
+  top: -14px;
+  left: 8px;
+}
+
+.world__note--6 {
+  left: 6%;
+  top: 76%;
+  --tilt: -2.5deg;
+  background: var(--paper);
+}
+
+.world__polaroid {
+  position: absolute;
+  right: 3%;
+  top: 32%;
+  width: min(220px, 26vw);
+  margin: 0;
+  padding: 10px 10px 8px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 10px rgba(87, 75, 67, 0.15);
+  transform: rotate(2.5deg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.world__polaroid:hover {
+  transform: rotate(2.5deg) translateY(-3px);
+  box-shadow: 0 8px 16px rgba(87, 75, 67, 0.18);
+}
+
+.world__photo {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+
+.world__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.world__photo-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  border: 1px dashed var(--border);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.world__photo-fallback[hidden] {
+  display: none;
+}
+
+.world__caption {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.world__paw {
+  position: absolute;
+  right: 1%;
+  top: 72%;
+  transform: rotate(-8deg);
+}
+
+.world__cat {
+  position: absolute;
+  left: 66%;
+  top: 68%;
+  transform: rotate(-4deg);
+  opacity: 0.95;
+}
+
 /* ---------- 11. Адаптивность (mobile-first, <=640px) ---------- */
 @media (max-width: 640px) {
   /* Раздел 5: 1 колонка на всю ширину, минимальные повороты */
@@ -880,6 +1066,63 @@ main {
     left: 4%;
   }
 
+  /* Раздел 6: стаггер-колонка, повороты ±1°, фото по ширине */
+  .world {
+    padding: 3rem 1rem 4rem;
+  }
+
+  .world__pile {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+
+  .world__note,
+  .world__note--1,
+  .world__note--2,
+  .world__note--3,
+  .world__note--4,
+  .world__note--5,
+  .world__note--6 {
+    position: static;
+    width: auto;
+    --tilt: -1deg;
+    transform: rotate(-1deg);
+  }
+
+  .world__note--2,
+  .world__note--4,
+  .world__note--6 {
+    --tilt: 1deg;
+    transform: rotate(1deg);
+  }
+
+  .world__note:hover {
+    transform: rotate(var(--tilt, 0deg));
+  }
+
+  .world__polaroid {
+    position: static;
+    width: 100%;
+    transform: rotate(-1deg);
+  }
+
+  .world__polaroid:hover {
+    transform: rotate(-1deg);
+  }
+
+  .world__paw {
+    position: static;
+    align-self: flex-end;
+  }
+
+  .world__cat {
+    position: static;
+    align-self: flex-start;
+  }
+
   .lightbox__frame {
     max-width: 92vw;
   }
@@ -920,6 +1163,11 @@ main {
   }
 
   .chats__card {
+    transition: none;
+  }
+
+  .world__note,
+  .world__polaroid {
     transition: none;
   }
 

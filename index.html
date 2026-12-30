@@ -77,11 +77,13 @@
           <span class="tape tape--tl" aria-hidden="true"></span>
         </article>
 
-        <svg class="history__stain" aria-hidden="true" width="70" height="60" viewBox="0 0 70 60" fill="none">
-          <path d="M35 6 C 52 4, 64 16, 62 30 C 60 44, 50 54, 34 54 C 18 54, 6 44, 8 28 C 10 14, 20 8, 35 6 Z"
-                stroke="#96877D" stroke-width="3" fill="none" opacity="0.45"/>
-          <circle cx="60" cy="12" r="3.5" fill="#96877D" opacity="0.4"/>
-          <circle cx="10" cy="46" r="2.5" fill="#96877D" opacity="0.35"/>
+        <!-- Пунктирная ниточка с сердечком вместо кляксы -->
+        <svg class="history__stain" aria-hidden="true" width="78" height="56" viewBox="0 0 78 56" fill="none">
+          <path d="M6 44 C 18 34, 30 50, 42 40 C 48 35, 44 30, 50 27"
+                stroke="#96877D" stroke-width="1.3" stroke-dasharray="5 4"
+                stroke-linecap="round" fill="none" opacity="0.6"/>
+          <path d="M60 38 C 52 32, 45 26, 46 19 C 46.5 14.5, 51 12.5, 54.5 14.5 C 57 16, 59 18.5, 60 21 C 61 18.3, 63 15.8, 65.5 14.6 C 69 12.8, 73.5 15, 74 19.5 C 74.6 26, 67 32, 60 38 Z"
+                stroke="#713D48" stroke-width="1.2" fill="none" opacity="0.6"/>
         </svg>
       </div>
     </section>
@@ -244,8 +246,65 @@
       </div>
     </section>
 
-    <section id="world" class="section-stub" aria-label="Наш маленький мир">
-      <h2 class="section-stub__title">наш маленький мир</h2>
+    <!-- Раздел 6. Наш маленький мир -->
+    <section id="world" class="world" aria-label="Наш маленький мир">
+      <h2 class="world__title">наш маленький мир</h2>
+
+      <div class="world__pile">
+        <p class="world__note world__note--1">
+          <span class="tape tape--corner" aria-hidden="true"></span>
+          глупая
+        </p>
+
+        <p class="world__note world__note--2 world__note--cutout">любимая</p>
+
+        <p class="world__note world__note--3 world__note--sticker">милая</p>
+
+        <p class="world__note world__note--4 world__note--strip">
+          <span class="tape tape--corner" aria-hidden="true"></span>
+          <span class="world__strike">хароши</span>
+          <span class="world__corrected">харошие</span>
+        </p>
+
+        <p class="world__note world__note--5">
+          <svg class="world__clip" aria-hidden="true" width="16" height="38" viewBox="0 0 16 38" fill="none">
+            <path d="M5 12 L5 30 C 5 34.5, 11 34.5, 11 30 L 11 8 C 11 2.5, 5 2.5, 5 8 L 5 25"
+                  stroke="#96877D" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+          </svg>
+          бусинка
+        </p>
+
+        <p class="world__note world__note--6">хорошенькая</p>
+
+        <figure class="world__polaroid">
+          <div class="world__photo">
+            <img src="assets/photos/anfisa-01.jpg" alt="Анфиса" loading="lazy"
+                 onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+            <span class="world__photo-fallback" hidden>[фото Анфисы]</span>
+          </div>
+          <figcaption class="world__caption handnote">Анфиса</figcaption>
+        </figure>
+
+        <!-- маленький след лапки рядом с поляроидом -->
+        <svg class="world__paw" aria-hidden="true" width="30" height="28" viewBox="0 0 30 28" fill="none">
+          <ellipse cx="15" cy="19.5" rx="6.5" ry="5.5" stroke="#96877D" stroke-width="1.3" opacity="0.5"/>
+          <ellipse cx="6.5" cy="10" rx="2.4" ry="3.2" stroke="#96877D" stroke-width="1.3" opacity="0.5"/>
+          <ellipse cx="12" cy="6" rx="2.4" ry="3.2" stroke="#96877D" stroke-width="1.3" opacity="0.5"/>
+          <ellipse cx="18" cy="6" rx="2.4" ry="3.2" stroke="#96877D" stroke-width="1.3" opacity="0.5"/>
+          <ellipse cx="23.5" cy="10" rx="2.4" ry="3.2" stroke="#96877D" stroke-width="1.3" opacity="0.5"/>
+        </svg>
+
+        <!-- наклейка-котик в стиле Pusheen -->
+        <svg class="world__cat" aria-hidden="true" width="64" height="56" viewBox="0 0 64 56">
+          <path d="M20 16 L 24 5 L 31 14" fill="#E8DDD3" stroke="#96877D" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M33 14 L 40 5 L 44 16" fill="#E8DDD3" stroke="#96877D" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M12 50 C 8 32, 14 13, 32 13 C 50 13, 56 32, 52 50 C 44 53.5, 20 53.5, 12 50 Z"
+                fill="#E8DDD3" stroke="#96877D" stroke-width="1.5"/>
+          <path d="M25 30 Q 27 27.5, 29 30" stroke="#96877D" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+          <path d="M35 30 Q 37 27.5, 39 30" stroke="#96877D" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+          <path d="M30 36 Q 32 38, 34 36" stroke="#96877D" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
     </section>
 
     <section id="note" class="section-stub" aria-label="Последняя записка">
