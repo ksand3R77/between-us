@@ -31,18 +31,17 @@
       <h1 class="cover__title">между нами</h1>
 
       <figure class="polaroid cover__photo">
-        <div class="polaroid__photo polaroid__photo--placeholder"
-             role="img"
-             aria-label="Главное фото — появится позже">
-          <span class="polaroid__placeholder-text">[главное фото]</span>
+        <div class="polaroid__photo">
+          <img src="assets/photos/cover.jpg" alt="Главное фото" loading="lazy"
+               onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+          <span class="polaroid__placeholder-text" hidden>[главное фото]</span>
         </div>
-        <figcaption class="polaroid__caption">[подпись к главному фото]</figcaption>
+        <figcaption class="polaroid__caption">мы милашке</figcaption>
         <span class="tape tape--tl" aria-hidden="true"></span>
         <span class="tape tape--br" aria-hidden="true"></span>
       </figure>
 
-      <p class="cover__intro">[небольшая вступительная фраза]</p>
-      <p class="handnote cover__signature">[рукописная подпись]</p>
+      <p class="cover__intro">немного нашей истории, которую хочется сохранить</p>
 
       <a href="#history" class="bookmark bookmark--anchor" data-scroll>листать дальше</a>
     </section>
@@ -58,7 +57,7 @@
         <article class="history__card history__card--first">
           <p class="handnote history__date">13.11.2024</p>
           <p class="history__label">знакомство</p>
-          <p class="history__stub">[здесь будет наша история — 13.11.2024]</p>
+          <p class="history__stub">тот самый день, когда ты впервые написала мне. тогда я еще не знал, что это станет началом всего</p>
           <span class="tape tape--tl" aria-hidden="true"></span>
           <span class="tape tape--br" aria-hidden="true"></span>
         </article>
@@ -73,7 +72,7 @@
         <article class="history__card history__card--second">
           <p class="handnote history__date">07.06.2026</p>
           <p class="history__label">начало отношений</p>
-          <p class="history__stub">[здесь будет наша история — 07.06.2026]</p>
+          <p class="history__stub">день, когда мы стали «нами». с этого момента все стало чуть серьезнее и намного теплее</p>
           <span class="tape tape--tl" aria-hidden="true"></span>
         </article>
 
@@ -96,84 +95,102 @@
         <button class="polaroid moments__item moments__item--1" type="button"
                 data-src="assets/photos/photo-01.jpg"
                 aria-label="Открыть фото 01">
-          <span class="polaroid__photo polaroid__photo--placeholder" role="img" aria-label="Фото 01 — появится позже">
-            <span class="polaroid__placeholder-text">[фото 01]</span>
+          <span class="polaroid__photo">
+            <img src="assets/photos/photo-01.jpg" alt="Фото 01" loading="lazy"
+                 onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+            <span class="polaroid__placeholder-text" hidden>[фото 01]</span>
           </span>
-          <span class="polaroid__caption">[подпись к фото]</span>
+          <span class="polaroid__caption">люблю тебя в любом виде</span>
           <span class="tape tape--tl" aria-hidden="true"></span>
         </button>
 
         <button class="polaroid moments__item moments__item--2" type="button"
                 data-src="assets/photos/photo-02.jpg"
                 aria-label="Открыть фото 02">
-          <span class="polaroid__photo polaroid__photo--placeholder" role="img" aria-label="Фото 02 — появится позже">
-            <span class="polaroid__placeholder-text">[фото 02]</span>
+          <span class="polaroid__photo">
+            <img src="assets/photos/photo-02.jpg" alt="Фото 02" loading="lazy"
+                 onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+            <span class="polaroid__placeholder-text" hidden>[фото 02]</span>
           </span>
-          <span class="polaroid__caption">[подпись к фото]</span>
+          <span class="polaroid__caption">в любое время года</span>
         </button>
 
         <button class="polaroid moments__item moments__item--3" type="button"
                 data-src="assets/photos/photo-03.jpg"
                 aria-label="Открыть фото 03">
-          <span class="polaroid__photo polaroid__photo--placeholder" role="img" aria-label="Фото 03 — появится позже">
-            <span class="polaroid__placeholder-text">[фото 03]</span>
+          <span class="polaroid__photo">
+            <img src="assets/photos/photo-03.jpg" alt="Фото 03" loading="lazy"
+                 onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+            <span class="polaroid__placeholder-text" hidden>[фото 03]</span>
           </span>
-          <span class="polaroid__caption">[подпись к фото]</span>
+          <span class="polaroid__caption">и в любом месте</span>
           <span class="tape tape--br" aria-hidden="true"></span>
         </button>
 
         <button class="polaroid moments__item moments__item--4" type="button"
                 data-src="assets/photos/photo-04.jpg"
                 aria-label="Открыть фото 04">
-          <span class="polaroid__photo polaroid__photo--placeholder" role="img" aria-label="Фото 04 — появится позже">
-            <span class="polaroid__placeholder-text">[фото 04]</span>
+          <span class="polaroid__photo">
+            <img src="assets/photos/photo-04.jpg" alt="Фото 04" loading="lazy"
+                 onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+            <span class="polaroid__placeholder-text" hidden>[фото 04]</span>
           </span>
-          <span class="polaroid__caption">[подпись к фото]</span>
+          <span class="polaroid__caption">моя харошая и милая</span>
         </button>
 
         <button class="polaroid moments__item moments__item--5" type="button"
                 data-src="assets/photos/photo-05.jpg"
                 aria-label="Открыть фото 05">
-          <span class="polaroid__photo polaroid__photo--placeholder" role="img" aria-label="Фото 05 — появится позже">
-            <span class="polaroid__placeholder-text">[фото 05]</span>
+          <span class="polaroid__photo">
+            <img src="assets/photos/photo-05.jpg" alt="Фото 05" loading="lazy"
+                 onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+            <span class="polaroid__placeholder-text" hidden>[фото 05]</span>
           </span>
-          <span class="polaroid__caption">[подпись к фото]</span>
+          <span class="polaroid__caption">девочка бусинка</span>
         </button>
 
         <button class="polaroid moments__item moments__item--6" type="button"
                 data-src="assets/photos/photo-06.jpg"
                 aria-label="Открыть фото 06">
-          <span class="polaroid__photo polaroid__photo--placeholder" role="img" aria-label="Фото 06 — появится позже">
-            <span class="polaroid__placeholder-text">[фото 06]</span>
+          <span class="polaroid__photo">
+            <img src="assets/photos/photo-06.jpg" alt="Фото 06" loading="lazy"
+                 onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+            <span class="polaroid__placeholder-text" hidden>[фото 06]</span>
           </span>
-          <span class="polaroid__caption">[подпись к фото]</span>
+          <span class="polaroid__caption">уже крррасные</span>
         </button>
 
         <button class="polaroid moments__item moments__item--7" type="button"
                 data-src="assets/photos/photo-07.jpg"
                 aria-label="Открыть фото 07">
-          <span class="polaroid__photo polaroid__photo--placeholder" role="img" aria-label="Фото 07 — появится позже">
-            <span class="polaroid__placeholder-text">[фото 07]</span>
+          <span class="polaroid__photo">
+            <img src="assets/photos/photo-07.jpg" alt="Фото 07" loading="lazy"
+                 onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+            <span class="polaroid__placeholder-text" hidden>[фото 07]</span>
           </span>
-          <span class="polaroid__caption">[подпись к фото]</span>
+          <span class="polaroid__caption">надулась как бобик</span>
         </button>
 
         <button class="polaroid moments__item moments__item--8" type="button"
                 data-src="assets/photos/photo-08.jpg"
                 aria-label="Открыть фото 08">
-          <span class="polaroid__photo polaroid__photo--placeholder" role="img" aria-label="Фото 08 — появится позже">
-            <span class="polaroid__placeholder-text">[фото 08]</span>
+          <span class="polaroid__photo">
+            <img src="assets/photos/photo-08.jpg" alt="Фото 08" loading="lazy"
+                 onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+            <span class="polaroid__placeholder-text" hidden>[фото 08]</span>
           </span>
-          <span class="polaroid__caption">[подпись к фото]</span>
+          <span class="polaroid__caption">задумчивая сонечка</span>
         </button>
 
         <button class="polaroid moments__item moments__item--9" type="button"
                 data-src="assets/photos/photo-09.jpg"
                 aria-label="Открыть фото 09">
-          <span class="polaroid__photo polaroid__photo--placeholder" role="img" aria-label="Фото 09 — появится позже">
-            <span class="polaroid__placeholder-text">[фото 09]</span>
+          <span class="polaroid__photo">
+            <img src="assets/photos/photo-09.jpg" alt="Фото 09" loading="lazy"
+                 onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+            <span class="polaroid__placeholder-text" hidden>[фото 09]</span>
           </span>
-          <span class="polaroid__caption">[подпись к фото]</span>
+          <span class="polaroid__caption">фото на совместный паспорт</span>
         </button>
 
         <!-- Декор 1: прищепка -->
@@ -184,7 +201,7 @@
         </svg>
 
         <!-- Декор 2: журнальная вырезка -->
-        <span class="moments__cutout" aria-hidden="true">хароши!</span>
+        <span class="moments__cutout" aria-hidden="true">харошие!</span>
       </div>
     </section>
 
@@ -217,17 +234,17 @@
           <span class="tape tape--tl" aria-hidden="true"></span>
           <span class="tape tape--corner" aria-hidden="true"></span>
           <div class="chats__shot">
-            <img src="assets/chats/chat-01.png" alt="Скриншот переписки 1" loading="lazy"
+            <img src="assets/chats/chat-01.jpg" alt="Скриншот переписки 1" loading="lazy"
                  onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
             <span class="chats__placeholder" hidden>[скриншот переписки появится здесь]</span>
           </div>
         </figure>
-        <p class="chats__note chats__note--free handnote">[комментарий от руки]</p>
+        <p class="chats__note chats__note--free handnote">моя любимая глупая</p>
 
         <figure class="chats__card chats__card--b">
           <span class="tape tape--br" aria-hidden="true"></span>
           <div class="chats__shot">
-            <img src="assets/chats/chat-02.png" alt="Скриншот переписки 2" loading="lazy"
+            <img src="assets/chats/chat-02.jpg" alt="Скриншот переписки 2" loading="lazy"
                  onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
             <span class="chats__placeholder" hidden>[скриншот переписки появится здесь]</span>
           </div>
@@ -237,11 +254,11 @@
           <span class="tape tape--tl" aria-hidden="true"></span>
           <span class="tape tape--corner" aria-hidden="true"></span>
           <div class="chats__shot">
-            <img src="assets/chats/chat-03.png" alt="Скриншот переписки 3" loading="lazy"
+            <img src="assets/chats/chat-03.jpg" alt="Скриншот переписки 3" loading="lazy"
                  onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
             <span class="chats__placeholder" hidden>[скриншот переписки появится здесь]</span>
           </div>
-          <p class="chats__note handnote">[комментарий от руки]</p>
+          <p class="chats__note handnote">твои милые слова 😍</p>
         </figure>
       </div>
     </section>
@@ -282,7 +299,7 @@
                  onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
             <span class="world__photo-fallback" hidden>[фото Анфисы]</span>
           </div>
-          <figcaption class="world__caption handnote">Анфиса</figcaption>
+          <figcaption class="world__caption handnote">анфисочка малошочк</figcaption>
         </figure>
 
         <!-- маленький след лапки рядом с поляроидом -->
@@ -314,8 +331,8 @@
       <div class="note__wrap">
         <!-- Раскрытый лист -->
         <div id="noteSheet" class="note__sheet">
-          <p class="note__text">С наступившим Новым 2027 годом. [текст поздравления появится здесь]</p>
-          <p class="note__signature">[финальная подпись]</p>
+          <p class="note__text">с наступившим новым 2027 годом, сонечка. хочу, чтобы этот год мы провели вместе, сделали все что хотели и даже больше. я очень люблю тебя и не воспринимаю жизнь без тебя!</p>
+          <p class="note__signature">от вани</p>
         </div>
 
         <!-- Свёрнутое состояние: сложенный лист с сургучной печатью -->

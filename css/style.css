@@ -295,6 +295,13 @@ main {
   overflow: hidden;
 }
 
+.polaroid__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .polaroid__photo--placeholder {
   display: flex;
   align-items: center;
@@ -584,9 +591,11 @@ main {
 }
 
 .lightbox__image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  max-width: 90vw;
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 .lightbox__caption {

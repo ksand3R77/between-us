@@ -87,7 +87,11 @@
   function openLightbox(button) {
     lastFocused = button;
 
-    var src = button.getAttribute("data-src") || "";
+    var cardImage = button.querySelector(".polaroid__photo img");
+    var src =
+      (cardImage && !cardImage.hidden && cardImage.getAttribute("src")) ||
+      button.getAttribute("data-src") ||
+      "";
     var placeholderText = button.querySelector(".polaroid__placeholder-text");
     lightboxPlaceholder.textContent = placeholderText
       ? placeholderText.textContent
