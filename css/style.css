@@ -428,7 +428,183 @@ main {
   transform: rotate(var(--tilt, 0deg));
 }
 
-/* ---------- 10b. Заглушки разделов 4–7 ---------- */
+/* ---------- 10b. Раздел 4. Наши моменты ---------- */
+.moments {
+  padding: 4rem 1.25rem 5rem;
+  border-top: 1px solid var(--border);
+}
+
+.moments__title {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  color: var(--burgundy);
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+/* Свободная «доска»: не сетка, а flex-поток с ручными отступами */
+.moments__board {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2.5rem 2rem;
+}
+
+/* Поляроиды как кнопки: сброс поведения кнопки, вид как .polaroid */
+.moments__item {
+  display: block;
+  border: 1px solid var(--border);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: zoom-in;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  /* базовый поворот переопределяется ниже */
+  transform: rotate(var(--tilt, 0deg));
+}
+
+.moments__item:hover {
+  transform: rotate(var(--tilt, 0deg)) translateY(-6px);
+  box-shadow: 0 10px 20px rgba(87, 75, 67, 0.22);
+}
+
+.moments__item:focus-visible {
+  outline: 2px dashed var(--burgundy);
+  outline-offset: 4px;
+}
+
+/* Ручные размеры и повороты — разная «доска», не одинаковая сетка */
+.moments__item--1 { width: 230px; --tilt: -3deg; margin-top: 1.5rem; }
+.moments__item--2 { width: 290px; --tilt: 2deg; margin-top: -0.5rem; }
+.moments__item--3 { width: 200px; --tilt: -1.5deg; margin-top: 2.5rem; }
+.moments__item--4 { width: 260px; --tilt: 2.5deg; margin-top: 1rem; margin-left: -1.5rem; }
+.moments__item--5 { width: 220px; --tilt: -2deg; margin-top: 3rem; }
+.moments__item--6 { width: 300px; --tilt: 1deg; margin-top: -1rem; }
+.moments__item--7 { width: 210px; --tilt: -2.5deg; margin-top: 2rem; margin-right: -1rem; }
+.moments__item--8 { width: 270px; --tilt: 1.5deg; margin-top: 0.5rem; }
+.moments__item--9 { width: 240px; --tilt: -1deg; margin-top: 2.5rem; margin-left: 1rem; }
+
+/* Декор: прищепка и вырезка — не более двух на раздел */
+.moments__clip {
+  position: absolute;
+  top: 42%;
+  right: -8px;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+.moments__cutout {
+  position: absolute;
+  bottom: 4%;
+  left: 0;
+  font-family: "Caveat", cursive;
+  font-size: 1.2rem;
+  color: var(--muted);
+  background: var(--bg-secondary);
+  padding: 0.2rem 0.7rem;
+  transform: rotate(-6deg);
+  clip-path: polygon(2% 8%, 96% 0, 100% 88%, 90% 100%, 6% 94%);
+  pointer-events: none;
+}
+
+/* ---------- 10c. Лайтбокс ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(87, 75, 67, 0.72);
+}
+
+.lightbox__frame {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 14px;
+  box-shadow: 0 12px 30px rgba(87, 75, 67, 0.35);
+  max-width: min(92vw, 560px);
+  width: 100%;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: var(--paper);
+  background: var(--burgundy);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(87, 75, 67, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.lightbox__close:hover {
+  transform: translateY(-2px);
+}
+
+.lightbox__close:focus-visible {
+  outline: 2px dashed var(--burgundy);
+  outline-offset: 3px;
+}
+
+.lightbox__content {
+  aspect-ratio: 1 / 1;
+  background: var(--bg-secondary);
+  border: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lightbox__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lightbox__caption {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+/* Появление — только если нет reduced-motion */
+.lightbox.is-animating .lightbox__backdrop,
+.lightbox.is-animating .lightbox__frame {
+  animation: lightbox-in 0.25s ease both;
+}
+
+@keyframes lightbox-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- 10d. Заглушки разделов 5–7 ---------- */
 .section-stub {
   min-height: 60vh;
   display: flex;
@@ -513,6 +689,51 @@ main {
   .history__stain {
     margin-left: 8%;
   }
+
+  /* Раздел 4: 1–2 узкие колонки, уменьшенные повороты, без прокрутки */
+  .moments {
+    padding: 3rem 1rem 4rem;
+  }
+
+  .moments__board {
+    gap: 1.75rem 1.25rem;
+  }
+
+  .moments__item,
+  .moments__item--1,
+  .moments__item--2,
+  .moments__item--3,
+  .moments__item--4,
+  .moments__item--5,
+  .moments__item--6,
+  .moments__item--7,
+  .moments__item--8,
+  .moments__item--9 {
+    width: min(44vw, 240px);
+    margin: 0;
+    --tilt: -1deg;
+    transform: rotate(var(--tilt, 0deg));
+  }
+
+  .moments__item:nth-child(even) {
+    --tilt: 1deg;
+  }
+
+  .moments__item:hover {
+    transform: rotate(var(--tilt, 0deg));
+  }
+
+  .moments__clip {
+    right: 0;
+  }
+
+  .moments__cutout {
+    left: 4%;
+  }
+
+  .lightbox__frame {
+    max-width: 92vw;
+  }
 }
 
 /* ---------- 12. prefers-reduced-motion ---------- */
@@ -539,5 +760,22 @@ main {
     opacity: 1;
     transform: rotate(var(--tilt, 0deg));
     transition: none;
+  }
+
+  .moments__item {
+    transition: none;
+  }
+
+  .moments__item:hover {
+    transform: rotate(var(--tilt, 0deg));
+  }
+
+  .lightbox__close {
+    transition: none;
+  }
+
+  .lightbox.is-animating .lightbox__backdrop,
+  .lightbox.is-animating .lightbox__frame {
+    animation: none;
   }
 }

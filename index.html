@@ -86,9 +86,120 @@
       </div>
     </section>
 
-    <section id="moments" class="section-stub" aria-label="Наши моменты">
-      <h2 class="section-stub__title">наши моменты</h2>
+    <!-- Раздел 4. Наши моменты -->
+    <section id="moments" class="moments" aria-label="Наши моменты">
+      <h2 class="moments__title">наши моменты</h2>
+
+      <div class="moments__board">
+        <button class="polaroid moments__item moments__item--1" type="button"
+                data-src="assets/photos/photo-01.jpg"
+                aria-label="Открыть фото 01">
+          <span class="polaroid__photo polaroid__photo--placeholder" role="img" aria-label="Фото 01 — появится позже">
+            <span class="polaroid__placeholder-text">[фото 01]</span>
+          </span>
+          <span class="polaroid__caption">[подпись к фото]</span>
+          <span class="tape tape--tl" aria-hidden="true"></span>
+        </button>
+
+        <button class="polaroid moments__item moments__item--2" type="button"
+                data-src="assets/photos/photo-02.jpg"
+                aria-label="Открыть фото 02">
+          <span class="polaroid__photo polaroid__photo--placeholder" role="img" aria-label="Фото 02 — появится позже">
+            <span class="polaroid__placeholder-text">[фото 02]</span>
+          </span>
+          <span class="polaroid__caption">[подпись к фото]</span>
+        </button>
+
+        <button class="polaroid moments__item moments__item--3" type="button"
+                data-src="assets/photos/photo-03.jpg"
+                aria-label="Открыть фото 03">
+          <span class="polaroid__photo polaroid__photo--placeholder" role="img" aria-label="Фото 03 — появится позже">
+            <span class="polaroid__placeholder-text">[фото 03]</span>
+          </span>
+          <span class="polaroid__caption">[подпись к фото]</span>
+          <span class="tape tape--br" aria-hidden="true"></span>
+        </button>
+
+        <button class="polaroid moments__item moments__item--4" type="button"
+                data-src="assets/photos/photo-04.jpg"
+                aria-label="Открыть фото 04">
+          <span class="polaroid__photo polaroid__photo--placeholder" role="img" aria-label="Фото 04 — появится позже">
+            <span class="polaroid__placeholder-text">[фото 04]</span>
+          </span>
+          <span class="polaroid__caption">[подпись к фото]</span>
+        </button>
+
+        <button class="polaroid moments__item moments__item--5" type="button"
+                data-src="assets/photos/photo-05.jpg"
+                aria-label="Открыть фото 05">
+          <span class="polaroid__photo polaroid__photo--placeholder" role="img" aria-label="Фото 05 — появится позже">
+            <span class="polaroid__placeholder-text">[фото 05]</span>
+          </span>
+          <span class="polaroid__caption">[подпись к фото]</span>
+        </button>
+
+        <button class="polaroid moments__item moments__item--6" type="button"
+                data-src="assets/photos/photo-06.jpg"
+                aria-label="Открыть фото 06">
+          <span class="polaroid__photo polaroid__photo--placeholder" role="img" aria-label="Фото 06 — появится позже">
+            <span class="polaroid__placeholder-text">[фото 06]</span>
+          </span>
+          <span class="polaroid__caption">[подпись к фото]</span>
+        </button>
+
+        <button class="polaroid moments__item moments__item--7" type="button"
+                data-src="assets/photos/photo-07.jpg"
+                aria-label="Открыть фото 07">
+          <span class="polaroid__photo polaroid__photo--placeholder" role="img" aria-label="Фото 07 — появится позже">
+            <span class="polaroid__placeholder-text">[фото 07]</span>
+          </span>
+          <span class="polaroid__caption">[подпись к фото]</span>
+        </button>
+
+        <button class="polaroid moments__item moments__item--8" type="button"
+                data-src="assets/photos/photo-08.jpg"
+                aria-label="Открыть фото 08">
+          <span class="polaroid__photo polaroid__photo--placeholder" role="img" aria-label="Фото 08 — появится позже">
+            <span class="polaroid__placeholder-text">[фото 08]</span>
+          </span>
+          <span class="polaroid__caption">[подпись к фото]</span>
+        </button>
+
+        <button class="polaroid moments__item moments__item--9" type="button"
+                data-src="assets/photos/photo-09.jpg"
+                aria-label="Открыть фото 09">
+          <span class="polaroid__photo polaroid__photo--placeholder" role="img" aria-label="Фото 09 — появится позже">
+            <span class="polaroid__placeholder-text">[фото 09]</span>
+          </span>
+          <span class="polaroid__caption">[подпись к фото]</span>
+        </button>
+
+        <!-- Декор 1: прищепка -->
+        <svg class="moments__clip" aria-hidden="true" width="26" height="46" viewBox="0 0 26 46" fill="none">
+          <path d="M9 4 C 9 2, 11 1, 13 1 C 15 1, 17 2, 17 4 L 17 26 C 17 32, 14 40, 12 44 C 10 40, 9 32, 9 26 Z"
+                stroke="#96877D" stroke-width="2" fill="none" opacity="0.7"/>
+          <circle cx="13" cy="12" r="2.5" fill="none" stroke="#96877D" stroke-width="2" opacity="0.7"/>
+        </svg>
+
+        <!-- Декор 2: журнальная вырезка -->
+        <span class="moments__cutout" aria-hidden="true">хароши!</span>
+      </div>
     </section>
+
+    <!-- Лайтбокс (управляется js/script.js) -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true"
+         aria-label="Просмотр фото" hidden>
+      <div class="lightbox__backdrop" aria-hidden="true"></div>
+      <div class="lightbox__frame">
+        <button id="lightboxClose" class="lightbox__close" type="button"
+                aria-label="Закрыть просмотр">✕</button>
+        <div id="lightboxContent" class="lightbox__content">
+          <span id="lightboxPlaceholder" class="polaroid__placeholder-text"></span>
+          <img id="lightboxImage" class="lightbox__image" alt="" hidden>
+        </div>
+        <p id="lightboxCaption" class="lightbox__caption handnote"></p>
+      </div>
+    </div>
 
     <section id="chats" class="section-stub" aria-label="Наша переписка">
       <h2 class="section-stub__title">наша переписка</h2>

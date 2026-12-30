@@ -70,6 +70,103 @@
     });
   });
 
+  // ---------- Лайтбокс для раздела 4 (#moments) ----------
+  var lightbox = document.getElementById("lightbox");
+  var lightboxClose = document.getElementById("lightboxClose");
+  var lightboxContent = document.getElementById("lightboxContent");
+  var lightboxPlaceholder = document.getElementById("lightboxPlaceholder");
+  var lightboxImage = document.getElementById("lightboxImage");
+  var lightboxCaption = document.getElementById("lightboxCaption");
+  var momentButtons = document.querySelectorAll("#moments .moments__item");
+  var lastFocused = null;
+
+  function focusableInLightbox() {
+    return lightbox.querySelectorAll("button, [href], [tabindex]:not([tabindex='-1'])");
+  }
+
+  function openLightbox(button) {
+    lastFocused = button;
+
+    var src = button.getAttribute("data-src") || "";
+    var placeholderText = button.querySelector(".polaroid__placeholder-text");
+    lightboxPlaceholder.textContent = placeholderText
+      ? placeholderText.textContent
+      : "[фото появится позже]";
+    lightboxCaption.textContent =
+      (button.querySelector(".polaroid__caption") || {}).textContent || "";
+
+    // Заглушка, пока нет реальных файлов: показываем текст-плейсхолдер
+    lightboxImage.hidden = true;
+    lightboxImage.removeAttribute("src");
+    lightboxImage.onload = null;
+    lightboxImage.onerror = null;
+
+    if (src) {
+      lightboxImage.alt = button.getAttribute("aria-label") || "фотография";
+      lightboxImage.src = src;
+      lightboxImage.hidden = false;
+      lightboxImage.onload = function () {
+        lightboxPlaceholder.hidden = true;
+      };
+      lightboxImage.onerror = function () {
+        // Файла ещё нет — остаётся текстовая заглушка
+        lightboxImage.hidden = true;
+        lightboxPlaceholder.hidden = false;
+      };
+    }
+
+    lightbox.hidden = false;
+    if (!prefersReducedMotion()) {
+      lightbox.classList.add("is-animating");
+    }
+    document.body.classList.add("is-locked");
+    lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
+    lightbox.classList.remove("is-animating");
+    document.body.classList.remove("is-locked");
+    if (lastFocused) {
+      lastFocused.focus();
+      lastFocused = null;
+    }
+  }
+
+  momentButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      openLightbox(button);
+    });
+  });
+
+  if (lightbox && lightboxClose) {
+    lightboxClose.addEventListener("click", closeLightbox);
+
+    lightbox.querySelector(".lightbox__backdrop").addEventListener("click", closeLightbox);
+
+    // Esc и focus trap
+    lightbox.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeLightbox();
+        return;
+      }
+      if (event.key === "Tab") {
+        var focusables = focusableInLightbox();
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
   // Плавное появление карточек раздела 3 при скролле
   var historyCards = document.querySelectorAll("#history .history__card");
 
